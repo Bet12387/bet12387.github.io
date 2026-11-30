@@ -192,5 +192,112 @@
     });
   }
 
+  // Written-on-scroll text.
+  // Headings are typed character by character behind a lime caret; body copy
+  // rises in word by word. Each block runs once, when it scrolls into view.
+  const TYPE_SEL = ".hero__title, .display, .manifesto__statement, .closing__title, .eyebrow, .section-id";
+  const WORD_SEL = ".hero__lede, .capabilities__intro, .services__intro, .work__intro, .method__text > p, .principles p, .case p, .tile p, .step p";
+
+  // Wrap every character of an element's text nodes, keeping inner markup (em, br, spans).
+  const splitChars = (el) => {
+    const chars = [];
+    const walk = (node) => {
+      [...node.childNodes].forEach((child) => {
+        if (child.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          child.textContent.split(/(\s+)/).forEach((part) => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+            const word = document.createElement("span");
+            word.className = "tw-word";
+            [...part].forEach((ch) => {
+              const s = document.createElement("span");
+              s.className = "tw-char";
+              s.textContent = ch;
+              word.appendChild(s);
+              chars.push(s);
+            });
+            frag.appendChild(word);
+          });
+          child.replaceWith(frag);
+        } else if (child.nodeType === 1 && child.tagName !== "BR") {
+          walk(child);
+        }
+      });
+    };
+    walk(el);
+    return chars;
+  };
+
+  const splitWords = (el) => {
+    let i = 0;
+    const walk = (node) => {
+      [...node.childNodes].forEach((child) => {
+        if (child.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          child.textContent.split(/(\s+)/).forEach((part) => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+            const w = document.createElement("span");
+            w.className = "wr-word";
+            w.textContent = part;
+            w.style.transitionDelay = `${Math.min(i++ * 22, 900)}ms`;
+            frag.appendChild(w);
+          });
+          child.replaceWith(frag);
+        } else if (child.nodeType === 1 && child.tagName !== "BR") {
+          walk(child);
+        }
+      });
+    };
+    walk(el);
+  };
+
+  const typeOut = (el, chars) => {
+    const caret = document.createElement("span");
+    caret.className = "tw-caret";
+    caret.setAttribute("aria-hidden", "true");
+    const step = Math.max(9, Math.min(34, 1100 / Math.max(chars.length, 1)));
+    let i = 0;
+    const tick = () => {
+      if (i < chars.length) {
+        const c = chars[i++];
+        c.classList.add("on");
+        c.after(caret);
+        setTimeout(tick, step);
+      } else {
+        setTimeout(() => caret.classList.add("is-done"), 900);
+        setTimeout(() => caret.remove(), 1600);
+      }
+    };
+    tick();
+  };
+
+  if (!reduce && "IntersectionObserver" in window) {
+    const typed = new Map();
+    document.querySelectorAll(TYPE_SEL).forEach((el) => {
+      const clone = el.cloneNode(true);
+      clone.querySelectorAll("br").forEach((br) => br.replaceWith(" "));
+      el.setAttribute("aria-label", clone.textContent.replace(/\s+/g, " ").trim());
+      el.classList.add("tw-host");
+      typed.set(el, splitChars(el));
+    });
+    document.querySelectorAll(WORD_SEL).forEach((el) => {
+      el.classList.add("wr-host");
+      splitWords(el);
+    });
+    const wo = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        wo.unobserve(el);
+        if (typed.has(el)) typeOut(el, typed.get(el));
+        else el.classList.add("is-in");
+      });
+    }, { threshold: 0.25, rootMargin: "0px 0px -8% 0px" });
+    typed.forEach((_, el) => wo.observe(el));
+    document.querySelectorAll(".wr-host").forEach((el) => wo.observe(el));
+  }
+
   doc.classList.remove("no-js");
 })();

@@ -258,7 +258,7 @@
     caret.className = "tw-caret";
     caret.setAttribute("aria-hidden", "true");
     // The hero title is typed at a deliberate pace; other headings stay quick.
-    const step = el.matches(".hero__title") ? 85 : Math.max(9, Math.min(34, 1100 / Math.max(chars.length, 1)));
+    const step = el.matches(".hero__title") ? Math.max(40, 3400 / chars.length) : Math.max(9, Math.min(34, 1100 / Math.max(chars.length, 1)));
     let i = 0;
     const tick = () => {
       if (i < chars.length) {

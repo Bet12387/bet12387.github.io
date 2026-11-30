@@ -140,11 +140,15 @@ section { position: relative; }
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 400px); gap: clamp(32px, 5vw, 96px); align-items: end;
 }
 .hero__title {
-  font-size: clamp(52px, 9vw, 168px);
-  line-height: 0.88;
+  font-size: clamp(44px, 6.6vw, 124px);
+  line-height: 0.9;
   letter-spacing: -0.055em;
   font-weight: 400;
   margin-left: -0.04em;
+}
+.hero__tail {
+  display: block; max-width: 22em; margin-top: 0.7em;
+  font-size: max(18px, 0.24em); line-height: 1.2; letter-spacing: -0.02em; color: var(--text-2);
 }
 .hero__foot {
   display: grid; grid-template-columns: minmax(0, 460px) auto; justify-content: space-between; align-items: end;

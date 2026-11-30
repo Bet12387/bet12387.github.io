@@ -35,17 +35,18 @@ Works as-is on GitHub Pages (Settings → Pages → deploy from `main`, root), N
 - [ ] **Contact.** The closing link (`data-contact` in `index.html`) points to `#contact`. Set the real contact address or booking link.
 - [ ] **Case studies.** The work section shows only public research and environment profiles. Client cases can be added only with the client's written consent, anonymised, without prices, contract values or architecture details.
 - [ ] **Imagery.** Photos are hot-linked from Unsplash (Unsplash License, free for commercial use). Replace them with self-hosted or commissioned photography before launch; see the list below.
+- [ ] **Hero scan panel.** The "External exposure scan" in the hero is labelled Illustrative: it animates the list of checks, never results or numbers. Keep it that way.
 - [ ] **Facts.** The External Perimeter Test (48 h, €490 credited against the assessment) and CVE-2025-49618 are the only specific claims on the page. Keep any new figure verifiable.
 
 ## Image credits (Unsplash)
 
 | Section | Photo ID |
 |---|---|
-| Hero | `photo-1591200834528-4050ce99fe78` |
+| Hero | `photo-1580106815433-a5b1d1d53d85` |
 | Approach | `photo-1591394197887-b27e1ba3b2f9` |
-| Band | `photo-1580106815433-a5b1d1d53d85` |
-| Watch tile | `photo-1509390288171-ce2088f7d08e` |
-| Work · Research | `photo-1685268759630-a0c318007737` |
+| Band | `photo-1488229297570-58520851e868` |
+| Watch tile | `photo-1558494949-ef010cbdcc31` |
+| Work · Research | `photo-1782094673136-5198a372980c` |
 | Work · Lab | `photo-1538474705339-e87de81450e8` |
 | Work · Manufacturing | `photo-1715026323215-a2dbb71272f6` |
 | Work · Software vendors | `photo-1584169417032-d34e8d805e8b` |

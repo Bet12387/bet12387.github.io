@@ -119,38 +119,76 @@
     }
   }
 
-  // Hero scan panel: an illustrative walk through the external checks, looping.
-  // It shows the method (what gets checked), never results or figures.
-  const scan = document.querySelector("[data-scan]");
-  if (scan) {
-    const rows = [...scan.querySelectorAll(".scan__rows li")];
-    const bar = scan.querySelector(".scan__bar i");
-    const set = (li, cls, label) => {
-      li.classList.remove("is-scanning", "is-done");
-      if (cls) li.classList.add(cls);
-      li.querySelector("b").textContent = label;
+  // Hero panel: global threat watch. Reads data/threats.json, refreshed every 3 hours by a
+  // GitHub Action from public feeds (SANS ISC DShield attack sources, CISA KEV). Real data only:
+  // if the file can't be read, the panel says so instead of showing anything made up.
+  const watch = document.querySelector("[data-watch]");
+  if (watch) {
+    const NS = "http://www.w3.org/2000/svg";
+    const $ = (sel) => watch.querySelector(sel);
+    const pts = $("[data-watch-points]");
+    const list = $("[data-watch-countries]");
+    const kev = $("[data-watch-kev]");
+    const row = (left, right) => {
+      const li = document.createElement("li");
+      const s = document.createElement("span"); s.textContent = left;
+      const b = document.createElement("b"); b.textContent = right;
+      li.append(s, b);
+      return li;
     };
-    if (reduce) {
-      rows.forEach((li) => set(li, "is-done", "Checked"));
-      if (bar) bar.style.width = "100%";
-    } else {
-      let i = 0;
-      const step = () => {
-        if (i === 0) rows.forEach((li) => set(li, null, "Queued"));
-        if (i > 0) set(rows[i - 1], "is-done", "Checked");
-        if (i < rows.length) {
-          set(rows[i], "is-scanning", "Scanning");
-          if (bar) bar.style.width = `${(i / rows.length) * 100}%`;
-          i += 1;
-          setTimeout(step, 1100);
-        } else {
-          if (bar) bar.style.width = "100%";
-          i = 0;
-          setTimeout(step, 3200);
-        }
-      };
-      setTimeout(step, 900);
-    }
+    const fail = () => {
+      list.replaceChildren(row("Feed temporarily unavailable", "—"));
+      kev.replaceChildren(row("Feed temporarily unavailable", "—"));
+      $("[data-watch-updated]").textContent = "Offline";
+    };
+    fetch("data/threats.json", { cache: "no-cache" })
+      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then((d) => {
+        const when = new Date(d.generatedAt);
+        const hrs = (Date.now() - when) / 36e5;
+        const hhmm = when.toISOString().slice(11, 16);
+        $("[data-watch-updated]").textContent = hrs < 20
+          ? `Updated ${hhmm} UTC`
+          : `Updated ${when.toISOString().slice(0, 10)}`;
+        $("[data-watch-infocon]").textContent = `Infocon · ${d.infocon}`;
+
+        const countries = d.attackSources.countries;
+        const top = countries.slice(0, 4);
+        const marks = [];
+        countries.forEach((c, i) => {
+          const x = c.lon + 180, y = 80 - Math.max(-58, Math.min(80, c.lat));
+          const r = 1.4 + Math.sqrt(c.share) * 5;
+          const g = document.createElementNS(NS, "g");
+          const ring = document.createElementNS(NS, "circle");
+          ring.setAttribute("class", "watch__ring");
+          ring.setAttribute("cx", x); ring.setAttribute("cy", y); ring.setAttribute("r", r);
+          ring.style.animationDelay = `${(i * 0.37) % 3.2}s`;
+          const dot = document.createElementNS(NS, "circle");
+          dot.setAttribute("class", "watch__pt");
+          dot.setAttribute("cx", x); dot.setAttribute("cy", y); dot.setAttribute("r", r);
+          const t = document.createElementNS(NS, "title");
+          t.textContent = `${c.name}: ${(c.share * 100).toFixed(1)}% of reports`;
+          dot.appendChild(t);
+          g.append(ring, dot);
+          pts.appendChild(g);
+          marks.push(dot);
+        });
+        list.replaceChildren(...top.map((c) => row(c.name, `${(c.share * 100).toFixed(1)}%`)));
+
+        const fmt = (iso) => new Date(iso + "T00:00:00Z").toLocaleDateString("en-GB", { day: "2-digit", month: "short", timeZone: "UTC" }).toUpperCase();
+        kev.replaceChildren(...d.exploited.latest.slice(0, 3).map((v) => row(`${v.cve} · ${v.product.toLowerCase().startsWith(v.vendor.toLowerCase()) ? v.product : v.vendor + " " + v.product}`, fmt(v.added))));
+
+        // Walk through the top sources, lighting the row and its point together.
+        const rows = [...list.children];
+        let k = 0;
+        const light = () => {
+          rows.forEach((li, i) => li.classList.toggle("is-active", i === k));
+          marks.forEach((m, i) => m.classList.toggle("is-active", i === k));
+        };
+        light();
+        if (!reduce && rows.length > 1) setInterval(() => { k = (k + 1) % rows.length; light(); }, 2600);
+      })
+      .catch(fail);
   }
 
   // Services grid: hover and keyboard focus reveal details through CSS.

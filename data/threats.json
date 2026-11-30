@@ -1,0 +1,167 @@
+{
+ "generatedAt": "2026-11-30T22:53:49.838Z",
+ "attackSources": {
+  "window": "today",
+  "sampled": 50,
+  "located": 49,
+  "countries": [
+   {
+    "code": "US",
+    "name": "United States",
+    "lat": 37.09,
+    "lon": -95.71,
+    "sources": 15,
+    "reports": 898111,
+    "share": 0.3956
+   },
+   {
+    "code": "HK",
+    "name": "Hong Kong",
+    "lat": 22.4,
+    "lon": 114.11,
+    "sources": 13,
+    "reports": 489679,
+    "share": 0.2157
+   },
+   {
+    "code": "ES",
+    "name": "Spain",
+    "lat": 40.46,
+    "lon": -3.75,
+    "sources": 1,
+    "reports": 309508,
+    "share": 0.1363
+   },
+   {
+    "code": "SC",
+    "name": "Seychelles",
+    "lat": -4.68,
+    "lon": 55.49,
+    "sources": 3,
+    "reports": 157305,
+    "share": 0.0693
+   },
+   {
+    "code": "RU",
+    "name": "Russia",
+    "lat": 61.52,
+    "lon": 105.32,
+    "sources": 3,
+    "reports": 87614,
+    "share": 0.0386
+   },
+   {
+    "code": "JP",
+    "name": "Japan",
+    "lat": 36.2,
+    "lon": 138.25,
+    "sources": 4,
+    "reports": 67738,
+    "share": 0.0298
+   },
+   {
+    "code": "UA",
+    "name": "Ukraine",
+    "lat": 48.38,
+    "lon": 31.17,
+    "sources": 3,
+    "reports": 62306,
+    "share": 0.0274
+   },
+   {
+    "code": "CN",
+    "name": "China",
+    "lat": 35.86,
+    "lon": 104.2,
+    "sources": 2,
+    "reports": 52358,
+    "share": 0.0231
+   },
+   {
+    "code": "DE",
+    "name": "Germany",
+    "lat": 51.17,
+    "lon": 10.45,
+    "sources": 1,
+    "reports": 25152,
+    "share": 0.0111
+   },
+   {
+    "code": "GB",
+    "name": "United Kingdom",
+    "lat": 55.38,
+    "lon": -3.44,
+    "sources": 1,
+    "reports": 24988,
+    "share": 0.011
+   },
+   {
+    "code": "NL",
+    "name": "Netherlands",
+    "lat": 52.13,
+    "lon": 5.29,
+    "sources": 1,
+    "reports": 19672,
+    "share": 0.0087
+   },
+   {
+    "code": "BG",
+    "name": "Bulgaria",
+    "lat": 42.73,
+    "lon": 25.49,
+    "sources": 1,
+    "reports": 19162,
+    "share": 0.0084
+   },
+   {
+    "code": "CY",
+    "name": "Cyprus",
+    "lat": 35.13,
+    "lon": 33.43,
+    "sources": 1,
+    "reports": 17096,
+    "share": 0.0075
+   }
+  ]
+ },
+ "infocon": "green",
+ "exploited": {
+  "catalogCount": 1810,
+  "latest": [
+   {
+    "cve": "CVE-2026-61500",
+    "vendor": "Rejetto",
+    "product": "HTTP File Server (HFS)",
+    "added": "2026-11-30"
+   },
+   {
+    "cve": "CVE-2026-125160",
+    "vendor": "TYPO3",
+    "product": "TYPO3 CMS",
+    "added": "2026-11-30"
+   },
+   {
+    "cve": "CVE-2026-136716",
+    "vendor": "Drupal",
+    "product": "Core",
+    "added": "2026-11-27"
+   },
+   {
+    "cve": "CVE-2026-129243",
+    "vendor": "OSGeo",
+    "product": "GeoServer",
+    "added": "2026-11-27"
+   },
+   {
+    "cve": "CVE-2026-120705",
+    "vendor": "OSGeo",
+    "product": "GeoServer",
+    "added": "2026-11-27"
+   }
+  ]
+ },
+ "sources": [
+  "SANS ISC DShield",
+  "CISA KEV"
+ ]
+}

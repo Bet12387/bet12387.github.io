@@ -485,3 +485,30 @@ section { position: relative; }
 @media (hover: none) {
   .svc { cursor: pointer; }
 }
+
+/* ---------- Live method diagram ---------- */
+.diagram .sweep { transform-origin: 300px 300px; transform-box: view-box; animation: sweep 9s linear infinite; }
+.diagram .sweep line { stroke: var(--accent); stroke-width: 1; opacity: 0.45; }
+@keyframes sweep { to { transform: rotate(360deg); } }
+.diagram .rings .ring { transition: stroke 0.5s var(--ease), stroke-width 0.5s var(--ease); }
+.diagram .rings .ring.is-lit { stroke: var(--accent); stroke-width: 1.5; }
+.diagram .labels text { transition: fill 0.4s var(--ease); }
+.diagram .labels text.is-lit { fill: var(--accent); }
+.diagram .packet { fill: var(--text); opacity: 0; }
+.diagram.is-visible .packet { opacity: 1; }
+.diagram .pings circle { fill: none; stroke: var(--accent); stroke-width: 1.5; animation: ping 1.1s var(--ease) forwards; }
+@keyframes ping { from { opacity: 0.9; } to { opacity: 0; } }
+.diagram .core-halo { fill: none; stroke: var(--accent); stroke-width: 1; transform-origin: 300px 300px; transform-box: view-box; opacity: 0; }
+.diagram .core-halo.is-pulsing { animation: halo 1.6s var(--ease) infinite; }
+@keyframes halo { from { transform: scale(1); opacity: 0.8; } to { transform: scale(4); opacity: 0; } }
+.diagram .readout { fill: var(--accent); }
+.step { cursor: default; outline: none; }
+.step:focus-visible { box-shadow: inset 2px 0 0 var(--accent); }
+.step.is-active h3 { color: var(--text); }
+.step.is-active .mono { color: var(--accent); }
+
+@media (prefers-reduced-motion: reduce) {
+  .diagram .sweep { display: none; }
+  .diagram .core-halo { display: none; }
+}
+.diagram .focus { fill: var(--text-2); }

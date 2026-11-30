@@ -30,18 +30,93 @@
     targets.forEach((el) => io.observe(el));
   }
 
-  // Method: highlight the step closest to the viewport centre
+  // Method: live diagram linked to the steps.
+  // A probe travels from outside to the core, pinging each layer it crosses, while the
+  // step being read (scroll centre, hover or focus) lights the layers it concerns.
   const steps = [...document.querySelectorAll("[data-steps] .step")];
-  if (steps.length && "IntersectionObserver" in window) {
-    const so = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          steps.forEach((s) => s.classList.remove("is-active"));
-          entry.target.classList.add("is-active");
+  const diagram = document.querySelector("[data-diagram]");
+  if (diagram) {
+    const NS = "http://www.w3.org/2000/svg";
+    const names = ["PERIMETER", "IDENTITY", "NETWORK", "CLOUD", "CODE"];
+    const radii = [270, 220, 170, 120, 70];
+    const rings = [...diagram.querySelectorAll(".ring")];
+    const labels = [...diagram.querySelectorAll(".labels text")];
+    const probe = diagram.querySelector(".probe");
+    const packet = diagram.querySelector(".packet");
+    const pings = diagram.querySelector(".pings");
+    const halo = diagram.querySelector(".core-halo");
+    const readout = diagram.querySelector("[data-readout]");
+    const focus = diagram.querySelector("[data-focus]");
+
+    const light = (layers) => {
+      const set = new Set(layers === "core" ? [] : layers.split(" "));
+      rings.forEach((r) => r.classList.toggle("is-lit", set.has(r.dataset.layer)));
+      labels.forEach((l) => l.classList.toggle("is-lit", set.has(l.dataset.layer)));
+      halo.classList.toggle("is-pulsing", layers === "core" && !reduce);
+    };
+    const activate = (step) => {
+      steps.forEach((s) => s.classList.toggle("is-active", s === step));
+      light(step.dataset.layers);
+      const code = step.querySelector(".mono").textContent;
+      const title = step.querySelector("h3").textContent.toUpperCase();
+      const scope = step.dataset.layers === "core" ? "CORE"
+        : step.dataset.layers.split(" ").length === 5 ? "ALL LAYERS"
+        : step.dataset.layers.split(" ").map((n) => "L" + n).join("–").replace(/–L\d–/, "–");
+      focus.textContent = `${code} · ${title} · ${scope}`;
+    };
+
+    if ("IntersectionObserver" in window) {
+      const so = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => { if (entry.isIntersecting) activate(entry.target); });
+      }, { rootMargin: "-45% 0px -45% 0px" });
+      steps.forEach((s) => so.observe(s));
+    }
+    steps.forEach((s) => {
+      s.addEventListener("mouseenter", () => activate(s));
+      s.addEventListener("focus", () => activate(s));
+    });
+
+    const len = probe.getTotalLength();
+    const place = (p) => { packet.setAttribute("cx", p.x); packet.setAttribute("cy", p.y); };
+
+    if (reduce) {
+      place(probe.getPointAtLength(len));
+      readout.textContent = "OUTSIDE → IN";
+    } else {
+      const ping = (r) => {
+        const c = document.createElementNS(NS, "circle");
+        c.setAttribute("cx", 300); c.setAttribute("cy", 300); c.setAttribute("r", r);
+        pings.appendChild(c);
+        setTimeout(() => c.remove(), 1200);
+      };
+      const TRAVEL = 4800, HOLD = 1400;
+      let start = null, crossed = -1, running = false, raf = 0;
+      const frame = (ts) => {
+        if (!running) return;
+        if (start === null) start = ts;
+        const t = ts - start;
+        const k = Math.min(t / TRAVEL, 1);
+        const eased = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+        const p = probe.getPointAtLength(eased * len);
+        place(p);
+        const d = Math.hypot(p.x - 300, p.y - 300);
+        const layer = radii.findIndex((r, i) => d <= r && (i === radii.length - 1 || d > radii[i + 1]));
+        if (layer > crossed) {
+          for (let i = crossed + 1; i <= layer; i++) ping(radii[i]);
+          crossed = layer;
         }
+        readout.textContent = k >= 1 ? "CORE REACHED · REPORT"
+          : layer >= 0 ? `SCANNING L${layer} · ${names[layer]}` : "APPROACHING PERIMETER";
+        if (t >= TRAVEL + HOLD) { start = ts; crossed = -1; }
+        raf = requestAnimationFrame(frame);
+      };
+      // Animate only while the diagram is on screen
+      const vo = new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting && !running) { running = true; start = null; raf = requestAnimationFrame(frame); }
+        if (!entry.isIntersecting && running) { running = false; cancelAnimationFrame(raf); }
       });
-    }, { rootMargin: "-45% 0px -45% 0px" });
-    steps.forEach((s) => so.observe(s));
+      vo.observe(diagram);
+    }
   }
 
   // Band parallax, light and capped

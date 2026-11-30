@@ -97,5 +97,25 @@
     }
   }
 
+  // Services grid: hover and keyboard focus reveal details through CSS.
+  // On touch screens (no hover) a tap opens one tile at a time.
+  const svcRoot = document.querySelector("[data-services]");
+  if (svcRoot) {
+    const tiles = [...svcRoot.querySelectorAll(".svc")];
+    const canHover = window.matchMedia("(hover: hover)").matches;
+    const close = () => tiles.forEach((t) => t.classList.remove("is-open"));
+    tiles.forEach((t) => {
+      t.addEventListener("click", () => {
+        if (canHover) return;
+        const open = t.classList.contains("is-open");
+        close();
+        if (!open) t.classList.add("is-open");
+      });
+      t.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") { t.blur(); close(); }
+      });
+    });
+  }
+
   doc.classList.remove("no-js");
 })();

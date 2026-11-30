@@ -1,4 +1,4 @@
-// The Uninteresting Company — restrained interaction layer.
+// Durendal Labs — restrained interaction layer.
 // Scroll reveals, solid nav on scroll, band parallax, active method step. No dependencies.
 (() => {
   const doc = document.documentElement;

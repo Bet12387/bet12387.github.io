@@ -1,6 +1,6 @@
-# The Uninteresting Company — website
+# Durendal Labs — website
 
-Static, dependency-free homepage for the new cybersecurity company (working name). Plain HTML, CSS and JavaScript: no build step.
+Static, dependency-free homepage for Durendal Labs, the new cybersecurity company. Plain HTML, CSS and JavaScript: no build step.
 
 ## Run locally
 
@@ -31,7 +31,7 @@ Works as-is on GitHub Pages (Settings → Pages → deploy from `main`, root), N
 
 ## Before going live
 
-- [ ] **Name.** "The Uninteresting Company" is a working name, used in the wordmark, title, footer and alt text. Replace it everywhere once the final name passes the trademark check.
+- [ ] **Name.** "Durendal Labs" is the chosen name. Before filing the trademark, have a trademark lawyer check prior rights in Italy: an Italian security company already operates as "Durendal" (durendal.it).
 - [ ] **Contact.** The closing link (`data-contact` in `index.html`) points to `#contact`. Set the real contact address or booking link.
 - [ ] **Case studies.** The work section shows only public research and environment profiles. Client cases can be added only with the client's written consent, anonymised, without prices, contract values or architecture details.
 - [ ] **Imagery.** Photos are hot-linked from Unsplash (Unsplash License, free for commercial use). Replace them with self-hosted or commissioned photography before launch; see the list below.

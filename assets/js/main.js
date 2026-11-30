@@ -63,5 +63,39 @@
     update();
   }
 
+  // Hero scan panel: an illustrative walk through the external checks, looping.
+  // It shows the method (what gets checked), never results or figures.
+  const scan = document.querySelector("[data-scan]");
+  if (scan) {
+    const rows = [...scan.querySelectorAll(".scan__rows li")];
+    const bar = scan.querySelector(".scan__bar i");
+    const set = (li, cls, label) => {
+      li.classList.remove("is-scanning", "is-done");
+      if (cls) li.classList.add(cls);
+      li.querySelector("b").textContent = label;
+    };
+    if (reduce) {
+      rows.forEach((li) => set(li, "is-done", "Checked"));
+      if (bar) bar.style.width = "100%";
+    } else {
+      let i = 0;
+      const step = () => {
+        if (i === 0) rows.forEach((li) => set(li, null, "Queued"));
+        if (i > 0) set(rows[i - 1], "is-done", "Checked");
+        if (i < rows.length) {
+          set(rows[i], "is-scanning", "Scanning");
+          if (bar) bar.style.width = `${(i / rows.length) * 100}%`;
+          i += 1;
+          setTimeout(step, 1100);
+        } else {
+          if (bar) bar.style.width = "100%";
+          i = 0;
+          setTimeout(step, 3200);
+        }
+      };
+      setTimeout(step, 900);
+    }
+  }
+
   doc.classList.remove("no-js");
 })();

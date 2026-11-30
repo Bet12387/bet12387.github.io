@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>The Uninteresting Company — Security that stays quiet</title>
-  <meta name="description" content="Cybersecurity engineered from the outside in. We look at your company the way an attacker would, then we stay on watch. Gravina in Puglia, Europe.">
+  <title>The Uninteresting Company — Cybersecurity, from the outside in</title>
+  <meta name="description" content="Cybersecurity company: external attack-surface testing, penetration testing, managed detection and response, NIS2 and ISO 27001 compliance. We see your company the way an attacker does, then we stay on watch.">
   <meta name="theme-color" content="#090A0A">
   <link rel="icon" href="assets/img/mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -34,7 +34,7 @@
   <!-- 00 · HERO -->
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero__media" aria-hidden="true">
-      <img src="https://images.unsplash.com/photo-1591200834528-4050ce99fe78?w=2400&q=70&auto=format&fit=crop" alt="" fetchpriority="high">
+      <img src="https://images.unsplash.com/photo-1580106815433-a5b1d1d53d85?w=2400&q=70&auto=format&fit=crop" alt="" fetchpriority="high">
     </div>
     <div class="hero__veil" aria-hidden="true"></div>
 
@@ -45,21 +45,40 @@
     </div>
 
     <div class="hero__body">
-      <p class="eyebrow mono reveal">Cybersecurity · Intelligence · Critical systems</p>
-      <h1 id="hero-title" class="hero__title reveal">Security that<br>stays <em>uninteresting.</em></h1>
+      <div class="hero__copy">
+      <p class="eyebrow mono reveal">Cybersecurity · Offensive testing · Detection &amp; response · Compliance</p>
+      <h1 id="hero-title" class="hero__title reveal">Cybersecurity<br>that stays<br><em>uninteresting.</em></h1>
       <div class="hero__foot reveal">
-        <p class="hero__lede">We look at your company from outside, the way an attacker would. Then we stay on watch.</p>
+        <p class="hero__lede">We see your company the way an attacker does: every exposed service, leaked password and forgotten login page. We find the gaps first, watch them every day, and prove it to your clients.</p>
         <a class="link-arrow mono" href="#capabilities">Explore the system <span aria-hidden="true">→</span></a>
       </div>
+      </div>
+
+      <aside class="scan reveal" aria-label="Illustration of an external exposure scan" data-scan>
+        <header class="scan__head mono"><span><i class="signal"></i>External exposure scan</span><span class="muted">Illustrative</span></header>
+        <p class="scan__target mono"><span class="muted">Target</span> your-company.com</p>
+        <ol class="scan__rows mono">
+          <li><span>DNS records &amp; subdomains</span><b>Queued</b></li>
+          <li><span>TLS certificates</span><b>Queued</b></li>
+          <li><span>Exposed services &amp; open ports</span><b>Queued</b></li>
+          <li><span>Email spoofing · SPF DKIM DMARC</span><b>Queued</b></li>
+          <li><span>Leaked credentials</span><b>Queued</b></li>
+          <li><span>Login portals &amp; VPN</span><b>Queued</b></li>
+          <li><span>Cloud storage exposure</span><b>Queued</b></li>
+          <li><span>Software versions · known CVEs</span><b>Queued</b></li>
+        </ol>
+        <div class="scan__bar" aria-hidden="true"><i></i></div>
+        <footer class="scan__foot mono"><span>Reconnaissance, no intrusion</span><span>Report in 48 h</span></footer>
+      </aside>
     </div>
 
     <div class="hero__ticker mono" aria-hidden="true">
-      <span><i class="dot"></i>Perimeter</span>
+      <span><i class="dot"></i>Attack surface</span>
       <span>Identity</span>
       <span>Network</span>
+      <span>Endpoints</span>
       <span>Cloud</span>
       <span>Code</span>
-      <span>Evidence</span>
     </div>
   </section>
 
@@ -69,13 +88,13 @@
 
     <div class="manifesto__grid">
       <h2 id="manifesto-title" class="manifesto__statement reveal">
-        When security works, nothing happens. Nothing stops. Nothing leaks. Nothing makes the news.
+        Attackers start from the outside: an exposed server, a reused password, a forgotten login page. So do we. When cybersecurity works, nothing happens. Nothing stops, nothing leaks, nothing makes the news.
         <span class="muted">That is the only result we sell.</span>
       </h2>
 
       <figure class="manifesto__figure reveal">
         <img src="https://images.unsplash.com/photo-1591394197887-b27e1ba3b2f9?w=1400&q=70&auto=format&fit=crop" alt="Concrete fortification seen from outside" loading="lazy">
-        <figcaption class="mono"><span>FIG. 01</span><span>Every perimeter is visible from outside</span></figcaption>
+        <figcaption class="mono"><span>FIG. 01</span><span>Every network has a perimeter anyone can scan</span></figcaption>
       </figure>
 
       <ol class="principles reveal">
@@ -100,11 +119,11 @@
 
   <!-- FULL-BLEED BAND -->
   <section class="band" aria-label="Infrastructure">
-    <img src="https://images.unsplash.com/photo-1580106815433-a5b1d1d53d85?w=2400&q=70&auto=format&fit=crop" alt="Corridor between server cabinets in a data center" loading="lazy" data-parallax>
+    <img src="https://images.unsplash.com/photo-1488229297570-58520851e868?w=2400&q=70&auto=format&fit=crop" alt="Streams of light converging in a dark data space" loading="lazy" data-parallax>
     <div class="band__caption mono">
-      <span>Continuity</span>
-      <span>Contracts</span>
-      <span>Accountability</span>
+      <span>Attack surface</span>
+      <span>Detection</span>
+      <span>Evidence</span>
     </div>
   </section>
 
@@ -145,7 +164,7 @@
 
       <article class="tile tile--watch reveal">
         <div class="tile__media" aria-hidden="true">
-          <img src="https://images.unsplash.com/photo-1509390288171-ce2088f7d08e?w=1400&q=70&auto=format&fit=crop" alt="" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1400&q=70&auto=format&fit=crop" alt="" loading="lazy">
         </div>
         <div class="tile__over">
           <div class="tile__top mono"><span>02</span><span>Watch</span></div>
@@ -241,7 +260,7 @@
 
     <div class="work__grid">
       <article class="case case--wide reveal">
-        <div class="case__media"><img src="https://images.unsplash.com/photo-1685268759630-a0c318007737?w=1800&q=70&auto=format&fit=crop" alt="Tower facade rising against a dark sky" loading="lazy"></div>
+        <div class="case__media"><img src="https://images.unsplash.com/photo-1782094673136-5198a372980c?w=1800&q=70&auto=format&fit=crop" alt="Server cooling fans in a data center" loading="lazy"></div>
         <div class="case__meta mono"><span>R.01 · Research</span><span>Public record · NIST NVD</span></div>
         <h3>CVE-2025-49618</h3>
         <p>A vulnerability we identified in a widely used hosting control panel: cloud credentials exposed to anyone, without a login.</p>

@@ -52,3 +52,17 @@ Works as-is on GitHub Pages (Settings → Pages → deploy from `main`, root), N
 | Contact, Earth at night from orbit | `photo-1451187580459-43490279c0fa` |
 
 All images are shown in greyscale through CSS filters; the originals are untouched.
+
+## Logo
+
+Mark: **Cut D**, a solid D split by one diagonal cut (48-unit grid, the gap is a real mask so it works on any background).
+
+| File | Use |
+|---|---|
+| `assets/img/logo/durendal-mark-light.svg` | Mark on dark backgrounds |
+| `assets/img/logo/durendal-mark-dark.svg` | Mark on light backgrounds |
+| `assets/img/logo/durendal-lockup-light.svg` | Mark + name, dark backgrounds |
+| `assets/img/logo/durendal-lockup-dark.svg` | Mark + name, light backgrounds |
+| `assets/img/mark.svg` | Favicon |
+
+The lockups set the name in Geist as live text; convert it to outlines in a vector editor before sending to print. The mark has not been checked against existing trademarks.

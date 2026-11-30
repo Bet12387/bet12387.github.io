@@ -46,7 +46,7 @@ Works as-is on GitHub Pages (Settings → Pages → deploy from `main`, root), N
 | Approach, network switch | `photo-1680691257251-5fead813b73e` |
 | Watch tile, server rack | `photo-1762163516269-3c143e04175c` |
 | Work, research: cloud router | `photo-1691435828932-911a7801adfb` |
-| Work, code-review engine: AI chip | `photo-1697577418970-95d99b5a55cf` |
+| Work, code-review engine: silicon wafer | `photo-1587845323226-bad89242c735` |
 | Work, software houses: code on a laptop | `photo-1489875347897-49f64b51c1f8` |
 | Work, large organisations: switch ports | `photo-1682559736721-c2e77ff4c650` |
 | Contact, Earth at night from orbit | `photo-1451187580459-43490279c0fa` |

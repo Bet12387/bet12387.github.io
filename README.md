@@ -42,14 +42,14 @@ Works as-is on GitHub Pages (Settings → Pages → deploy from `main`, root), N
 
 | Section | Photo ID |
 |---|---|
-| Hero | `photo-1580106815433-a5b1d1d53d85` |
-| Approach | `photo-1591394197887-b27e1ba3b2f9` |
-| Band | `photo-1488229297570-58520851e868` |
-| Watch tile | `photo-1558494949-ef010cbdcc31` |
-| Work · Research | `photo-1782094673136-5198a372980c` |
-| Work · Lab | `photo-1538474705339-e87de81450e8` |
-| Work · Manufacturing | `photo-1715026323215-a2dbb71272f6` |
-| Work · Software vendors | `photo-1584169417032-d34e8d805e8b` |
-| Contact | `photo-1700607101651-12f8d729a5b9` |
+| Hero, rack cabling | `photo-1683322499436-f4383dd59f5a` |
+| Approach, network switch | `photo-1680691257251-5fead813b73e` |
+| Band, fibre optics | `photo-1604869515882-4d10fa4b0492` |
+| Watch tile, server rack | `photo-1762163516269-3c143e04175c` |
+| Work, research: cloud router | `photo-1691435828932-911a7801adfb` |
+| Work, lab: blade servers | `photo-1792164559462-425260f43099` |
+| Work, manufacturing: patch panel | `photo-1544197150-b99a580bb7a8` |
+| Work, software vendors: switch ports | `photo-1682559736721-c2e77ff4c650` |
+| Contact, fibre optics | `photo-1606814540563-5c02d62fd409` |
 
 All images are shown in greyscale through CSS filters; the originals are untouched.

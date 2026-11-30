@@ -44,12 +44,11 @@ Works as-is on GitHub Pages (Settings → Pages → deploy from `main`, root), N
 |---|---|
 | Hero, rack cabling | `photo-1683322499436-f4383dd59f5a` |
 | Approach, network switch | `photo-1680691257251-5fead813b73e` |
-| Band, fibre optics | `photo-1604869515882-4d10fa4b0492` |
 | Watch tile, server rack | `photo-1762163516269-3c143e04175c` |
 | Work, research: cloud router | `photo-1691435828932-911a7801adfb` |
-| Work, lab: blade servers | `photo-1792164559462-425260f43099` |
-| Work, manufacturing: patch panel | `photo-1544197150-b99a580bb7a8` |
-| Work, software vendors: switch ports | `photo-1682559736721-c2e77ff4c650` |
+| Work, code-review engine: blade servers | `photo-1792164559462-425260f43099` |
+| Work, software houses: code on a laptop | `photo-1489875347897-49f64b51c1f8` |
+| Work, large organisations: switch ports | `photo-1682559736721-c2e77ff4c650` |
 | Contact, Earth at night from orbit | `photo-1451187580459-43490279c0fa` |
 
 All images are shown in greyscale through CSS filters; the originals are untouched.

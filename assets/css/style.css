@@ -376,32 +376,38 @@ section { position: relative; }
   .diagram .probe { stroke-dashoffset: 0; }
 }
 
-/* ---------- Hero scan panel (illustrative) ---------- */
+/* ---------- Hero panel: global threat watch (live public feeds) ---------- */
 .scan {
-  background: rgba(9, 10, 10, 0.78);
+  background: rgba(9, 10, 10, 0.8);
   border: 1px solid var(--line-strong);
   padding: 20px 20px 16px;
-  backdrop-filter: none;
+  min-width: 0;
 }
 .scan__head { display: flex; justify-content: space-between; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
-.scan__target { padding: 12px 0; color: var(--text); border-bottom: 1px solid var(--line); }
-.scan__target .muted { margin-right: 10px; }
 .scan__rows li {
   display: flex; justify-content: space-between; gap: 12px;
-  padding: 9px 0; border-bottom: 1px solid var(--line);
+  padding: 8px 0; border-bottom: 1px solid var(--line);
   color: var(--text-2); font-size: 10.5px;
+  transition: color 0.4s var(--ease);
 }
-.scan__rows b { font-weight: 400; color: var(--text-2); white-space: nowrap; }
-.scan__rows li.is-scanning span { color: var(--text); }
-.scan__rows li.is-scanning b { color: var(--accent); }
-.scan__rows li.is-done span { color: var(--text); }
-.scan__rows li.is-done b { color: var(--text); }
-.scan__bar { height: 2px; background: var(--line); margin: 14px 0 12px; overflow: hidden; }
-.scan__bar i { display: block; height: 100%; width: 0; background: var(--accent); transition: width 0.6s var(--ease); }
-.scan__foot { display: flex; justify-content: space-between; gap: 12px; color: var(--text-2); font-size: 10px; }
+.scan__rows li span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.scan__rows b { font-weight: 400; color: var(--text-2); white-space: nowrap; transition: color 0.4s var(--ease); }
+.scan__rows li.is-active span { color: var(--text); }
+.scan__rows li.is-active b { color: var(--accent); }
+.scan__foot { display: flex; justify-content: space-between; gap: 12px; color: var(--text-2); font-size: 10px; padding-top: 12px; }
+.watch__map { margin: 14px 0 6px; }
+.watch__map svg { display: block; width: 100%; height: auto; overflow: visible; }
+.watch__land { fill: none; stroke: rgba(242, 242, 239, 0.34); stroke-width: 1.5; stroke-linecap: round; }
+.watch__pt { fill: var(--text); transition: fill 0.4s var(--ease); }
+.watch__ring { fill: none; stroke: var(--accent); stroke-width: 0.6; opacity: 0; transform-box: fill-box; transform-origin: center; animation: watch-ping 3.2s var(--ease) infinite; }
+.watch__pt.is-active { fill: var(--accent); }
+@keyframes watch-ping { 0% { transform: scale(1); opacity: 0.8; } 70%, 100% { transform: scale(4.5); opacity: 0; } }
+.watch__label { display: flex; justify-content: space-between; gap: 12px; margin-top: 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line); color: var(--text); font-size: 10px; }
+.watch__label span { color: var(--text-2); }
+@media (prefers-reduced-motion: reduce) { .watch__ring { animation: none; opacity: 0.5; transform: scale(2); } }
 
 @media (max-width: 1080px) {
-  .hero__body { grid-template-columns: 1fr; }
+  .hero__body { grid-template-columns: minmax(0, 1fr); }
   .scan { max-width: 520px; }
 }
 

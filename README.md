@@ -36,7 +36,7 @@ Works as-is on GitHub Pages (Settings → Pages → deploy from `main`, root), N
 - [ ] **Case studies.** The work section shows only public research and environment profiles. Client cases can be added only with the client's written consent, anonymised, without prices, contract values or architecture details.
 - [ ] **Imagery.** Photos are hot-linked from Unsplash (Unsplash License, free for commercial use). Replace them with self-hosted or commissioned photography before launch; see the list below.
 - [ ] **Hero scan panel.** The "External exposure scan" in the hero is labelled Illustrative: it animates the list of checks, never results or numbers. Keep it that way.
-- [ ] **Facts.** The External Perimeter Test (48 h, €490 credited against the assessment) and CVE-2025-49618 are the only specific claims on the page. Keep any new figure verifiable.
+- [ ] **Facts.** The 48-hour External Perimeter Test and CVE-2025-49618 are the only specific claims on the page. No prices are shown on the site. Keep any new figure verifiable.
 
 ## Image credits (Unsplash)
 

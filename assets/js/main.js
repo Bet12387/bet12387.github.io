@@ -1,5 +1,5 @@
 // Durendal Labs — restrained interaction layer.
-// Scroll reveals, solid nav on scroll, band parallax, active method step. No dependencies.
+// Scroll reveals, solid nav on scroll, active method step. No dependencies.
 (() => {
   const doc = document.documentElement;
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -117,25 +117,6 @@
       });
       vo.observe(diagram);
     }
-  }
-
-  // Band parallax, light and capped
-  const para = document.querySelector("[data-parallax]");
-  if (para && !reduce) {
-    let ticking = false;
-    const update = () => {
-      const r = para.parentElement.getBoundingClientRect();
-      const vh = window.innerHeight;
-      if (r.bottom > 0 && r.top < vh) {
-        const progress = (vh - r.top) / (vh + r.height); // 0 → 1
-        para.style.transform = `translate3d(0, ${(progress - 0.5) * -8}%, 0)`;
-      }
-      ticking = false;
-    };
-    window.addEventListener("scroll", () => {
-      if (!ticking) { requestAnimationFrame(update); ticking = true; }
-    }, { passive: true });
-    update();
   }
 
   // Hero scan panel: an illustrative walk through the external checks, looping.

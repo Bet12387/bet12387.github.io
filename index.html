@@ -204,141 +204,237 @@
     <div class="section-id mono"><span>03</span><span>Services</span></div>
 
     <header class="services__head">
-      <h2 id="services-title" class="display reveal">Every service,<br>in plain terms.</h2>
-      <p class="services__intro reveal">What we do, what you receive. Fixed scope for every engagement. Fixes stay with your IT team or provider; we verify them.</p>
+      <h2 id="services-title" class="display reveal">Seventeen services.<br>One system.</h2>
+      <p class="services__intro reveal">Hover a service to see what it does and what you receive. Fixed scope for every engagement; fixes stay with your IT team or provider, and we verify them.</p>
     </header>
 
-    <div class="index">
-      <div class="index__group reveal">
-        <div class="index__label mono"><span>00</span><span>Entry point</span></div>
-        <ol class="index__rows">
-          <li>
-            <span class="mono index__code">S-00.1</span>
-            <h3>External Perimeter Test</h3>
-            <p>Authorised reconnaissance of everything you expose to the internet: domains, services, certificates, email setup, leaked credentials, login pages.</p>
-            <span class="mono index__out">Executive report · debrief call · 48 h</span>
+    <div class="svc-groups" data-services>
+      <div class="svc-group reveal">
+        <header class="svc-group__head">
+          <span class="mono"><b>00</b> Entry point</span>
+          <p>How you look from outside.</p>
+        </header>
+        <ul class="svc-grid">
+          <li class="svc" tabindex="0" aria-label="Silhouette: External Perimeter Test">
+            <div class="svc__face">
+              <span class="svc__code mono">S-00.1</span>
+              <h3 class="svc__name">Silhouette</h3>
+              <p class="svc__title mono">External Perimeter Test</p>
+            </div>
+            <div class="svc__detail">
+              <p class="svc__desc">Authorised reconnaissance of everything you expose online: domains, services, certificates, email setup, leaked credentials. No intrusion.</p>
+              <p class="svc__out mono"><span>Output</span>Executive report · debrief call · 48 h</p>
+            </div>
           </li>
-        </ol>
+        </ul>
       </div>
-
-      <div class="index__group reveal">
-        <div class="index__label mono"><span>01</span><span>See</span></div>
-        <ol class="index__rows">
-          <li>
-            <span class="mono index__code">S-01.1</span>
-            <h3>Cyber exposure assessment</h3>
-            <p>A review of access, MFA, backups and configurations, inside and outside, ranked by business impact.</p>
-            <span class="mono index__out">Risk map · prioritised remediation plan</span>
+      <div class="svc-group reveal">
+        <header class="svc-group__head">
+          <span class="mono"><b>01</b> See</span>
+          <p>Find the gaps before anyone else.</p>
+        </header>
+        <ul class="svc-grid">
+          <li class="svc" tabindex="0" aria-label="Survey: Cyber exposure assessment">
+            <div class="svc__face">
+              <span class="svc__code mono">S-01.1</span>
+              <h3 class="svc__name">Survey</h3>
+              <p class="svc__title mono">Cyber exposure assessment</p>
+            </div>
+            <div class="svc__detail">
+              <p class="svc__desc">A review of access, MFA, backups and configurations, inside and outside, ranked by business impact.</p>
+              <p class="svc__out mono"><span>Output</span>Risk map · prioritised remediation plan</p>
+            </div>
           </li>
-          <li>
-            <span class="mono index__code">S-01.2</span>
-            <h3>External network penetration test</h3>
-            <p>Your internet-facing systems attacked the way a real adversary would, within agreed rules.</p>
-            <span class="mono index__out">Findings with proof · fix guidance</span>
+          <li class="svc" tabindex="0" aria-label="Siege: External network penetration test">
+            <div class="svc__face">
+              <span class="svc__code mono">S-01.2</span>
+              <h3 class="svc__name">Siege</h3>
+              <p class="svc__title mono">External network penetration test</p>
+            </div>
+            <div class="svc__detail">
+              <p class="svc__desc">Your internet-facing systems attacked the way a real adversary would, within agreed rules of engagement.</p>
+              <p class="svc__out mono"><span>Output</span>Findings with proof · fix guidance</p>
+            </div>
           </li>
-          <li>
-            <span class="mono index__code">S-01.3</span>
-            <h3>Internal network penetration test</h3>
-            <p>What an attacker can reach once inside: office network, VPN, servers, privileged accounts.</p>
-            <span class="mono index__out">Attack paths · fix guidance</span>
+          <li class="svc" tabindex="0" aria-label="Lateral: Internal network penetration test">
+            <div class="svc__face">
+              <span class="svc__code mono">S-01.3</span>
+              <h3 class="svc__name">Lateral</h3>
+              <p class="svc__title mono">Internal network penetration test</p>
+            </div>
+            <div class="svc__detail">
+              <p class="svc__desc">What an attacker can reach once inside: office network, VPN, servers, privileged accounts.</p>
+              <p class="svc__out mono"><span>Output</span>Attack paths · fix guidance</p>
+            </div>
           </li>
-          <li>
-            <span class="mono index__code">S-01.4</span>
-            <h3>Web application &amp; API testing</h3>
-            <p>Customer portals, SaaS products and APIs tested for the flaws that expose data and accounts.</p>
-            <span class="mono index__out">Findings by severity · retest</span>
+          <li class="svc" tabindex="0" aria-label="Facade: Web application &amp; API testing">
+            <div class="svc__face">
+              <span class="svc__code mono">S-01.4</span>
+              <h3 class="svc__name">Facade</h3>
+              <p class="svc__title mono">Web application &amp; API testing</p>
+            </div>
+            <div class="svc__detail">
+              <p class="svc__desc">Customer portals, SaaS products and APIs tested for the flaws that expose data and accounts.</p>
+              <p class="svc__out mono"><span>Output</span>Findings by severity · retest</p>
+            </div>
           </li>
-          <li>
-            <span class="mono index__code">S-01.5</span>
-            <h3>Cloud configuration review</h3>
-            <p>Microsoft 365, Azure, AWS and Google Cloud: identities, permissions, sharing and exposure.</p>
-            <span class="mono index__out">Misconfigurations · hardening plan</span>
+          <li class="svc" tabindex="0" aria-label="Altitude: Cloud configuration review">
+            <div class="svc__face">
+              <span class="svc__code mono">S-01.5</span>
+              <h3 class="svc__name">Altitude</h3>
+              <p class="svc__title mono">Cloud configuration review</p>
+            </div>
+            <div class="svc__detail">
+              <p class="svc__desc">Microsoft 365, Azure, AWS and Google Cloud: identities, permissions, sharing and exposure.</p>
+              <p class="svc__out mono"><span>Output</span>Misconfigurations · hardening plan</p>
+            </div>
           </li>
-          <li>
-            <span class="mono index__code">S-01.6</span>
-            <h3>Source-code security review</h3>
-            <p>Manual review of your code, assisted by static analysis, for the vulnerabilities scanners miss.</p>
-            <span class="mono index__out">Annotated findings · secure-coding notes</span>
+          <li class="svc" tabindex="0" aria-label="Grain: Source-code security review">
+            <div class="svc__face">
+              <span class="svc__code mono">S-01.6</span>
+              <h3 class="svc__name">Grain</h3>
+              <p class="svc__title mono">Source-code security review</p>
+            </div>
+            <div class="svc__detail">
+              <p class="svc__desc">Manual review of your code, assisted by static analysis, for the vulnerabilities scanners miss.</p>
+              <p class="svc__out mono"><span>Output</span>Annotated findings · secure-coding notes</p>
+            </div>
           </li>
-        </ol>
+        </ul>
       </div>
-
-      <div class="index__group reveal">
-        <div class="index__label mono"><span>02</span><span>Watch</span></div>
-        <ol class="index__rows">
-          <li>
-            <span class="mono index__code">S-02.1</span>
-            <h3>Endpoint detection &amp; response</h3>
-            <p>PCs and servers monitored for malicious activity, with containment when something is found.</p>
-            <span class="mono index__out">Alerts triaged · containment</span>
+      <div class="svc-group reveal">
+        <header class="svc-group__head">
+          <span class="mono"><b>02</b> Watch</span>
+          <p>Stay on guard, every day.</p>
+        </header>
+        <ul class="svc-grid">
+          <li class="svc" tabindex="0" aria-label="Picket: Endpoint detection &amp; response">
+            <div class="svc__face">
+              <span class="svc__code mono">S-02.1</span>
+              <h3 class="svc__name">Picket</h3>
+              <p class="svc__title mono">Endpoint detection &amp; response</p>
+            </div>
+            <div class="svc__detail">
+              <p class="svc__desc">PCs and servers monitored for malicious activity, with containment when something is found.</p>
+              <p class="svc__out mono"><span>Output</span>Alerts triaged · containment</p>
+            </div>
           </li>
-          <li>
-            <span class="mono index__code">S-02.2</span>
-            <h3>Network &amp; log monitoring</h3>
-            <p>Firewalls, servers and applications feeding one view, so intrusions are spotted early.</p>
-            <span class="mono index__out">Correlated detections</span>
+          <li class="svc" tabindex="0" aria-label="Faultline: Network &amp; log monitoring">
+            <div class="svc__face">
+              <span class="svc__code mono">S-02.2</span>
+              <h3 class="svc__name">Faultline</h3>
+              <p class="svc__title mono">Network &amp; log monitoring</p>
+            </div>
+            <div class="svc__detail">
+              <p class="svc__desc">Firewalls, servers and applications feeding one view, so intrusions are spotted early.</p>
+              <p class="svc__out mono"><span>Output</span>Correlated detections</p>
+            </div>
           </li>
-          <li>
-            <span class="mono index__code">S-02.3</span>
-            <h3>Microsoft 365 &amp; Google Workspace</h3>
-            <p>Suspicious sign-ins, mailbox rules and risky sharing in the tools your company runs on.</p>
-            <span class="mono index__out">Account &amp; email alerts</span>
+          <li class="svc" tabindex="0" aria-label="Tenant: Microsoft 365 &amp; Google Workspace">
+            <div class="svc__face">
+              <span class="svc__code mono">S-02.3</span>
+              <h3 class="svc__name">Tenant</h3>
+              <p class="svc__title mono">Microsoft 365 &amp; Google Workspace</p>
+            </div>
+            <div class="svc__detail">
+              <p class="svc__desc">Suspicious sign-ins, mailbox rules and risky sharing in the tools your company runs on.</p>
+              <p class="svc__out mono"><span>Output</span>Account &amp; email alerts</p>
+            </div>
           </li>
-          <li>
-            <span class="mono index__code">S-02.4</span>
-            <h3>External exposure &amp; dark web monitoring</h3>
-            <p>New exposed services, expiring certificates, and company credentials or data appearing in leaks.</p>
-            <span class="mono index__out">Change alerts · leak alerts</span>
+          <li class="svc" tabindex="0" aria-label="Far Field: External exposure &amp; dark web">
+            <div class="svc__face">
+              <span class="svc__code mono">S-02.4</span>
+              <h3 class="svc__name">Far Field</h3>
+              <p class="svc__title mono">External exposure &amp; dark web</p>
+            </div>
+            <div class="svc__detail">
+              <p class="svc__desc">New exposed services, expiring certificates, and company credentials or data appearing in leaks.</p>
+              <p class="svc__out mono"><span>Output</span>Change alerts · leak alerts</p>
+            </div>
           </li>
-          <li>
-            <span class="mono index__code">S-02.5</span>
-            <h3>Vulnerability management</h3>
-            <p>Recurring scans, triage of what matters, and verification once your IT has fixed it.</p>
-            <span class="mono index__out">Monthly report in plain language</span>
+          <li class="svc" tabindex="0" aria-label="Rounds: Vulnerability management">
+            <div class="svc__face">
+              <span class="svc__code mono">S-02.5</span>
+              <h3 class="svc__name">Rounds</h3>
+              <p class="svc__title mono">Vulnerability management</p>
+            </div>
+            <div class="svc__detail">
+              <p class="svc__desc">Recurring scans, triage of what matters, and verification once your IT team has fixed it.</p>
+              <p class="svc__out mono"><span>Output</span>Monthly report in plain language</p>
+            </div>
           </li>
-        </ol>
+        </ul>
       </div>
-
-      <div class="index__group reveal">
-        <div class="index__label mono"><span>03</span><span>Prove</span></div>
-        <ol class="index__rows">
-          <li>
-            <span class="mono index__code">S-03.1</span>
-            <h3>NIS2 readiness</h3>
-            <p>Gap analysis against the required measures, incident-notification flow and supply-chain requirements.</p>
-            <span class="mono index__out">Gap report · action plan</span>
+      <div class="svc-group reveal">
+        <header class="svc-group__head">
+          <span class="mono"><b>03</b> Prove</span>
+          <p>Show clients and regulators the evidence.</p>
+        </header>
+        <ul class="svc-grid">
+          <li class="svc" tabindex="0" aria-label="Baseline: NIS2 readiness">
+            <div class="svc__face">
+              <span class="svc__code mono">S-03.1</span>
+              <h3 class="svc__name">Baseline</h3>
+              <p class="svc__title mono">NIS2 readiness</p>
+            </div>
+            <div class="svc__detail">
+              <p class="svc__desc">Gap analysis against the required measures, incident-notification flow and supply-chain requirements.</p>
+              <p class="svc__out mono"><span>Output</span>Gap report · action plan</p>
+            </div>
           </li>
-          <li>
-            <span class="mono index__code">S-03.2</span>
-            <h3>ISO/IEC 27001 path to certification</h3>
-            <p>Technical controls, risk analysis and audit preparation, with a partner certification auditor.</p>
-            <span class="mono index__out">Controls in place · audit-ready evidence</span>
+          <li class="svc" tabindex="0" aria-label="Charter: ISO/IEC 27001 path to certification">
+            <div class="svc__face">
+              <span class="svc__code mono">S-03.2</span>
+              <h3 class="svc__name">Charter</h3>
+              <p class="svc__title mono">ISO/IEC 27001 path to certification</p>
+            </div>
+            <div class="svc__detail">
+              <p class="svc__desc">Technical controls, risk analysis and audit preparation, with a partner certification auditor.</p>
+              <p class="svc__out mono"><span>Output</span>Controls in place · audit-ready evidence</p>
+            </div>
           </li>
-          <li>
-            <span class="mono index__code">S-03.3</span>
-            <h3>Client questionnaires &amp; supplier evidence</h3>
-            <p>Answers to your clients' security questionnaires, backed by proof, for NIS2 and DORA supply chains.</p>
-            <span class="mono index__out">Supplier evidence pack</span>
+          <li class="svc" tabindex="0" aria-label="Dossier: Client questionnaires &amp; supplier evidence">
+            <div class="svc__face">
+              <span class="svc__code mono">S-03.3</span>
+              <h3 class="svc__name">Dossier</h3>
+              <p class="svc__title mono">Client questionnaires &amp; supplier evidence</p>
+            </div>
+            <div class="svc__detail">
+              <p class="svc__desc">Answers to your clients&#39; security questionnaires, backed by proof, for NIS2 and DORA supply chains.</p>
+              <p class="svc__out mono"><span>Output</span>Supplier evidence pack</p>
+            </div>
           </li>
-          <li>
-            <span class="mono index__code">S-03.4</span>
-            <h3>Awareness training &amp; phishing simulation</h3>
-            <p>Short sessions for staff and management, and realistic phishing tests to measure progress.</p>
-            <span class="mono index__out">Training record · simulation results</span>
+          <li class="svc" tabindex="0" aria-label="Drill: Awareness training &amp; phishing simulation">
+            <div class="svc__face">
+              <span class="svc__code mono">S-03.4</span>
+              <h3 class="svc__name">Drill</h3>
+              <p class="svc__title mono">Awareness training &amp; phishing simulation</p>
+            </div>
+            <div class="svc__detail">
+              <p class="svc__desc">Short sessions for staff and management, and realistic phishing tests to measure progress.</p>
+              <p class="svc__out mono"><span>Output</span>Training record · simulation results</p>
+            </div>
           </li>
-        </ol>
+        </ul>
       </div>
-
-      <div class="index__group reveal">
-        <div class="index__label mono"><span>04</span><span>Respond</span></div>
-        <ol class="index__rows">
-          <li>
-            <span class="mono index__code">S-04.1</span>
-            <h3>Incident response</h3>
-            <p>On demand when something breaks: containment, investigation and coordination with your IT and partners.</p>
-            <span class="mono index__out">Containment · incident report</span>
+      <div class="svc-group reveal">
+        <header class="svc-group__head">
+          <span class="mono"><b>04</b> Respond</span>
+          <p>When something breaks.</p>
+        </header>
+        <ul class="svc-grid">
+          <li class="svc" tabindex="0" aria-label="Firebreak: Incident response">
+            <div class="svc__face">
+              <span class="svc__code mono">S-04.1</span>
+              <h3 class="svc__name">Firebreak</h3>
+              <p class="svc__title mono">Incident response</p>
+            </div>
+            <div class="svc__detail">
+              <p class="svc__desc">On demand: containment, investigation and coordination with your IT team and partners.</p>
+              <p class="svc__out mono"><span>Output</span>Containment · incident report</p>
+            </div>
           </li>
-        </ol>
+        </ul>
       </div>
     </div>
   </section>
